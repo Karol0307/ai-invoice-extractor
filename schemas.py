@@ -3,45 +3,45 @@ from pydantic import BaseModel, Field, field_validator
 
 class ExtractedInvoice(BaseModel):
     season: str = Field(
-        description="Rok lub sezon operacyjny w formacie RRRR (np. '2026'), odczytany z daty dokumentu."
+        description="Operational year or season in YYYY format (e.g., '2026'), extracted from the document date."
     )
     type: Literal["expense", "income"] = Field(
-        description="Typ operacji: 'expense' dla faktury zakupowej/paragonu (domyślnie), 'income' dla faktury sprzedażowej."
+        description="Operation type: 'expense' for purchase invoices/receipts (default), 'income' for sales invoices."
     )
     title: str = Field(
-        description="Krótki, konkretny opis zakupu lub nazwa głównej pozycji z dokumentu (np. 'Paliwo ON - Orlen')."
+        description="Short, specific English description of the purchase or main item from the document (e.g., 'Diesel Fuel - Orlen')."
     )
     category_name: str = Field(
-        description="Najlepiej dopasowana nazwa kategorii z przekazanej listy dostępnych kategorii."
+        description="Best matching category name from the provided list of available categories."
     )
     quantity: float = Field(
-        description="Ilość zasobu lub liczba sztuk (musi być > 0; domyślnie 1.0, jeśli nie podano na dokumencie)."
+        description="Resource quantity or item count (must be > 0; defaults to 1.0 if not specified on the document)."
     )
     unit: str = Field(
-        description="Jednostka miary, np. 'szt.', 'l', 'kg', 'godz.', 'usł.' (domyślnie 'szt.')."
+        description="Unit of measurement in English, e.g., 'pcs', 'l', 'kg', 'hrs', 'svc' (defaults to 'pcs')."
     )
     unit_price: float = Field(
-        description="Cena jednostkowa jednej jednostki zasobu (nieujemna)."
+        description="Unit price per single resource unit (non-negative)."
     )
     total_amount: float = Field(
-        description="Łączna kwota do zapłaty z dokumentu (nieujemna)."
+        description="Total payable amount from the document (non-negative)."
     )
     operation_date: str = Field(
-        description="Data wystawienia dokumentu w formacie YYYY-MM-DD."
+        description="Document issue date in YYYY-MM-DD format."
     )
 
     @field_validator("quantity")
     @classmethod
     def quantity_must_be_positive(cls, value: float) -> float:
         if value <= 0:
-            raise ValueError("Ilość (quantity) musi być większa od zera.")
+            raise ValueError("Quantity must be greater than zero.")
         return value
 
     @field_validator("unit_price", "total_amount")
     @classmethod
     def amounts_must_be_non_negative(cls, value: float) -> float:
         if value < 0:
-            raise ValueError("Kwota nie może być ujemna.")
+            raise ValueError("Amount cannot be negative.")
         return value
 
 class ExtractionResponse(BaseModel):

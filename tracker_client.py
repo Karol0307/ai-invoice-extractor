@@ -18,7 +18,7 @@ async def fetch_categories() -> list[dict]:
 async def save_operation(invoice: ExtractedInvoice, categories: list[dict]) -> dict:
     if not categories:
         raise ValueError(
-            "Nie udało się pobrać kategorii z operational-cost-tracker. Upewnij się, że serwis na porcie 3000 działa."
+            "Failed to fetch categories from operational-cost-tracker. Ensure the service on port 3000 is running."
         )
 
     category_id = next(

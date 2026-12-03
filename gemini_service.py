@@ -20,17 +20,18 @@ def extract_invoice_data(
     model_name = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 
     available_categories = categories or [
-        "Surowce i materiały",
-        "Paliwo i eksploatacja",
-        "Usługi zewnętrzne",
-        "Sprzęt i serwis",
+        "Materials & Supplies",
+        "Fuel & Operations",
+        "External Services",
+        "Equipment & Repairs",
     ]
     categories_text = ", ".join(available_categories)
 
     prompt = (
-        "Przeanalizuj załączony dokument (fakturę lub paragon) i wyciągnij z niego dane operacyjne. "
-        f"Dopasuj pole 'category_name' wyłącznie do jednej z dostępnych kategorii: [{categories_text}]. "
-        "Jeśli na dokumencie jest wiele pozycji, podsumuj je jako jedną główną operację lub wskaż najważniejszą pozycję."
+        "Analyze the attached financial document (invoice or receipt) and extract structured operational data. "
+        f"Match the 'category_name' field strictly to one of the available categories: [{categories_text}]. "
+        "Provide the 'title' and 'unit' (e.g., 'pcs', 'l', 'kg', 'hrs') in English, translating them if the source document is in another language. "
+        "If the document contains multiple line items, summarize them as a single primary operation or extract the main item."
     )
 
     document_part = types.Part.from_bytes(

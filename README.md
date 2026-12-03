@@ -99,10 +99,10 @@ Accepts a document file (`application/pdf`, `image/jpeg`, `image/png`, `image/we
   "extracted_data": {
     "season": "2025",
     "type": "expense",
-    "title": "Klawiatura bezprzewodowa Keychron K1X Low Profile Red Switch White Backlight TKL 80%",
+    "title": "Keychron keyboard",
     "category_name": "Equipment & Repairs",
     "quantity": 1,
-    "unit": "szt.",
+    "unit": "pcs.",
     "unit_price": 279,
     "total_amount": 279,
     "operation_date": "2025-02-11"
@@ -112,11 +112,11 @@ Accepts a document file (`application/pdf`, `image/jpeg`, `image/png`, `image/we
     "id": 8,
     "season": "2025",
     "type": "expense",
-    "title": "Klawiatura bezprzewodowa Keychron K1X Low Profile Red Switch White Backlight TKL 80%",
+    "title": "Keychron keyboard",
     "category_id": 4,
     "category_name": "Equipment & Repairs",
     "quantity": "1.00",
-    "unit": "szt.",
+    "unit": "pcs.",
     "unit_price": "279.00",
     "total_amount": "279.00",
     "operation_date": "2025-02-11"

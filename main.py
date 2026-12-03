@@ -18,7 +18,7 @@ ALLOWED_MIME_TYPES = {
 
 app = FastAPI(
     title="AI Invoice Extractor",
-    description="Mikroserwis do ekstrakcji danych z faktur i paragonów (PDF/obrazy) przy użyciu Google Gemini API.",
+    description="Asynchronous microservice for extracting structured data from invoices and receipts (PDF/images) using Google Gemini API.",
     version="1.0.0",
 )
 
@@ -32,21 +32,21 @@ def health_check():
 
 @app.post("/extract", response_model=ExtractionResponse)
 async def extract_invoice(
-    file: UploadFile = File(..., description="Plik faktury lub paragonu (PDF, JPG, PNG, WEBP)"),
+    file: UploadFile = File(..., description="Invoice or receipt file (PDF, JPG, PNG, WEBP)"),
     auto_save: bool = Query(
         default=False,
-        description="Jeśli True, zapisze odczytane dane bezpośrednio w operational-cost-tracker",
+        description="If True, persists extracted data directly in operational-cost-tracker",
     ),
     ):
     if file.content_type not in ALLOWED_MIME_TYPES:
         raise HTTPException(
             status_code=400,
-            detail=f"Nieobsługiwany format pliku: {file.content_type}. Dozwolone: PDF, JPG, PNG, WEBP.",
+            detail=f"Unsupported file format: {file.content_type}. Allowed formats: PDF, JPG, PNG, WEBP.",
         )
 
     file_bytes = await file.read()
     if not file_bytes:
-        raise HTTPException(status_code=400, detail="Przesłany plik jest pusty.")
+        raise HTTPException(status_code=400, detail="Uploaded file is empty.")
 
     categories = await fetch_categories()
     category_names = [cat["name"] for cat in categories] if categories else None
@@ -60,7 +60,7 @@ async def extract_invoice(
     except Exception as exc:
         raise HTTPException(
             status_code=502,
-            detail=f"Błąd podczas analizy dokumentu przez Gemini API: {str(exc)}",
+            detail=f"Failed to analyze document via Gemini API: {str(exc)}",
         )
 
     saved = False
@@ -73,7 +73,7 @@ async def extract_invoice(
         except (ValueError, httpx.HTTPError) as exc:
             raise HTTPException(
                 status_code=502,
-                detail=f"Dane odczytane poprawnie, ale nie udało się zapisać ich w trackerze: {str(exc)}",
+                detail=f"Data extracted successfully, but failed to save to tracker: {str(exc)}",
             )
 
     return ExtractionResponse(
