@@ -26,7 +26,7 @@ Asynchronous Python microservice built with **FastAPI** and **Google Gemini API*
 
 * **Language & Framework:** Python 3.11+, FastAPI, Uvicorn (ASGI)
 * **Data Validation & AI Schema:** Pydantic v2 (`BaseModel`, `Literal`, `@field_validator`)
-* **AI Integration:** Google GenAI SDK (`gemini-2.5-flash` multimodal document analysis)
+* **AI Integration:** Google GenAI SDK (`gemini-3.5-flash-lite` multimodal document analysis)
 * **Service-to-Service Communication:** `httpx` (`AsyncClient` with timeout & graceful degradation)
 * **Configuration & Version Control:** `python-dotenv`, Git
 
@@ -69,7 +69,7 @@ Copy `.env.example` to `.env` and provide your Google AI Studio API key:
 
 ```env
 GEMINI_API_KEY=your_api_key_here
-GEMINI_MODEL=gemini-2.5-flash
+GEMINI_MODEL=gemini-3.5-flash-lite
 TRACKER_API_URL=http://localhost:3000
 ```
 
