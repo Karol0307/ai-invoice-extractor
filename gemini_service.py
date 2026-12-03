@@ -39,7 +39,7 @@ def extract_invoice_data(
     )
 
     response = client.models.generate_content(
-        model-model_name,
+        model=model_name,
         contents=[document_part, prompt],
         config=types.GenerateContentConfig(
             response_mime_type="application/json",
